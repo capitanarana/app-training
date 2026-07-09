@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#256b5b" />
+    <title>Training Log</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegacion principal">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M10 29c7-2 8-12 14-12s7 10 14 12" />
+              <path d="M15 32h18" />
+              <path d="M24 12v24" />
+            </svg>
+          </div>
+          <div>
+            <p>Training Log</p>
+            <span>Fuerza, hombro y cardio</span>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Secciones">
+          <button class="nav-tab active" data-view="dashboard" type="button">
+            <span class="icon" data-icon="activity"></span>
+            Hoy
+          </button>
+          <button class="nav-tab" data-view="history" type="button">
+            <span class="icon" data-icon="history"></span>
+            Historial
+          </button>
+          <button class="nav-tab" data-view="analytics" type="button">
+            <span class="icon" data-icon="chart"></span>
+            Graficas
+          </button>
+          <button class="nav-tab" data-view="library" type="button">
+            <span class="icon" data-icon="book"></span>
+            Ejercicios
+          </button>
+          <button class="nav-tab" data-view="settings" type="button">
+            <span class="icon" data-icon="settings"></span>
+            Ajustes
+          </button>
+        </nav>
+
+        <div class="side-panel">
+          <span class="panel-label">Resumen semanal</span>
+          <strong id="weekSessions">0 sesiones</strong>
+          <p id="weekSummary">Registra tu primer entrenamiento para ver el progreso.</p>
+        </div>
+      </aside>
+
+      <main>
+        <section class="topbar">
+          <div>
+            <span class="eyebrow" id="todayLabel">Hoy</span>
+            <h1>Diario de entrenamiento</h1>
+          </div>
+          <button class="primary-action" id="quickLogButton" type="button">
+            <span class="icon" data-icon="plus"></span>
+            Nuevo registro
+          </button>
+        </section>
+
+        <section class="view active" id="dashboardView">
+          <div class="stats-grid" aria-label="Indicadores">
+            <article class="metric strength">
+              <span>Carga total</span>
+              <strong id="totalVolume">0 kg</strong>
+              <small>series x reps x kg</small>
+            </article>
+            <article class="metric rehab">
+              <span>Dolor hombro</span>
+              <strong id="painScore">Sin datos</strong>
+              <small>ultimo registro rehab</small>
+            </article>
+            <article class="metric cardio">
+              <span>Cardio</span>
+              <strong id="cardioMinutes">0 min</strong>
+              <small>esta semana</small>
+            </article>
+          </div>
+
+          <div class="workspace-grid">
+            <section class="log-panel" aria-labelledby="formTitle">
+              <div class="section-heading">
+                <div>
+                  <span class="eyebrow">Anotar</span>
+                  <h2 id="formTitle">Registro rapido</h2>
+                </div>
+                <div class="segmented" role="tablist" aria-label="Tipo de entrenamiento">
+                  <button class="segment active" data-type="strength" type="button">Fuerza</button>
+                  <button class="segment" data-type="rehab" type="button">Rehab</button>
+                  <button class="segment" data-type="cardio" type="button">Cardio</button>
+                </div>
+              </div>
+
+              <form id="logForm">
+                <div class="field-row">
+                  <label>
+                    Ejercicio
+                    <select id="exerciseSelect" required></select>
+                  </label>
+                  <button class="ghost-button icon-only" id="guideFromForm" type="button" aria-label="Ver guia del ejercicio">
+                    <span class="icon" data-icon="play"></span>
+                  </button>
+                </div>
+
+                <div class="input-grid" id="strengthFields">
+                  <label>
+                    Series
+                    <input id="setsInput" type="number" min="1" max="20" value="3" />
+                  </label>
+                  <label>
+                    Reps
+                    <input id="repsInput" type="number" min="1" max="100" value="8" />
+                  </label>
+                  <label>
+                    Carga kg
+                    <input id="loadInput" type="number" min="0" step="0.5" value="20" />
+                  </label>
+                </div>
+
+                <div class="input-grid hidden" id="cardioFields">
+                  <label>
+                    Minutos
+                    <input id="minutesInput" type="number" min="1" max="300" value="25" />
+                  </label>
+                  <label>
+                    Intensidad
+                    <select id="intensityInput">
+                      <option value="Suave">Suave</option>
+                      <option value="Media" selected>Media</option>
+                      <option value="Alta">Alta</option>
+                    </select>
+                  </label>
+                </div>
+
+                <fieldset class="pain-box hidden" id="painFields">
+                  <legend>Sensacion del hombro</legend>
+                  <div class="pain-buttons" role="radiogroup" aria-label="Dolor durante rehabilitacion">
+                    <button class="pain-button selected" data-pain="0" type="button">Sin dolor</button>
+                    <button class="pain-button" data-pain="1" type="button">Molestia</button>
+                    <button class="pain-button" data-pain="2" type="button">Dolor</button>
+                  </div>
+                </fieldset>
+
+                <label>
+                  Notas
+                  <textarea id="notesInput" rows="3" placeholder="Sensaciones, tecnica, RPE, movilidad..."></textarea>
+                </label>
+
+                <div class="form-actions">
+                  <button class="primary-action" type="submit">
+                    <span class="icon" data-icon="save"></span>
+                    Guardar
+                  </button>
+                  <button class="ghost-button" id="clearFormButton" type="button">Limpiar</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="recent-panel" aria-labelledby="recentTitle">
+              <div class="section-heading">
+                <div>
+                  <span class="eyebrow">Ultimo</span>
+                  <h2 id="recentTitle">Registro reciente</h2>
+                </div>
+                <button class="ghost-button" data-view-link="history" type="button">Ver todo</button>
+              </div>
+              <div id="lastEntry" class="empty-state">
+                <span class="icon huge" data-icon="clipboard"></span>
+                <p>Aun no hay registros guardados.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="historyView">
+          <div class="section-heading wide">
+            <div>
+              <span class="eyebrow">Evolucion</span>
+              <h2>Historial</h2>
+            </div>
+            <div class="history-tools">
+              <select id="historyFilter" aria-label="Filtrar historial">
+                <option value="all">Todo</option>
+                <option value="strength">Fuerza</option>
+                <option value="rehab">Rehab</option>
+                <option value="cardio">Cardio</option>
+              </select>
+              <button class="ghost-button" id="exportButton" type="button">
+                <span class="icon" data-icon="download"></span>
+                Exportar
+              </button>
+            </div>
+          </div>
+          <div class="timeline" id="historyList"></div>
+        </section>
+
+        <section class="view" id="analyticsView">
+          <div class="section-heading wide">
+            <div>
+              <span class="eyebrow">Progreso</span>
+              <h2>Graficas</h2>
+            </div>
+          </div>
+          <div class="charts-grid">
+            <article class="chart-card">
+              <div class="section-heading">
+                <div>
+                  <span class="eyebrow">Fuerza</span>
+                  <h2>Volumen por sesion</h2>
+                </div>
+              </div>
+              <div class="chart" id="volumeChart"></div>
+            </article>
+            <article class="chart-card">
+              <div class="section-heading">
+                <div>
+                  <span class="eyebrow">Cardio</span>
+                  <h2>Minutos por sesion</h2>
+                </div>
+              </div>
+              <div class="chart" id="cardioChart"></div>
+            </article>
+            <article class="chart-card">
+              <div class="section-heading">
+                <div>
+                  <span class="eyebrow">Hombro</span>
+                  <h2>Dolor rehab</h2>
+                </div>
+              </div>
+              <div class="chart" id="painChart"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="libraryView">
+          <div class="section-heading wide">
+            <div>
+              <span class="eyebrow">Tecnica</span>
+              <h2>Biblioteca visual</h2>
+            </div>
+          </div>
+          <div class="exercise-grid" id="exerciseLibrary"></div>
+        </section>
+
+        <section class="view" id="settingsView">
+          <div class="settings-grid">
+            <section class="log-panel" aria-labelledby="installTitle">
+              <div class="section-heading">
+                <div>
+                  <span class="eyebrow">Android</span>
+                  <h2 id="installTitle">Instalar en el movil</h2>
+                </div>
+              </div>
+              <ol class="instruction-list">
+                <li>Sube esta carpeta a un alojamiento web o abre la URL local desde tu movil si esta en la misma red.</li>
+                <li>En Chrome para Android, abre el menu de tres puntos.</li>
+                <li>Toca <strong>Instalar app</strong> o <strong>Añadir a pantalla de inicio</strong>.</li>
+                <li>Abrela desde el icono de la pantalla de inicio para usarla como app.</li>
+              </ol>
+            </section>
+
+            <section class="log-panel" aria-labelledby="sheetTitle">
+              <div class="section-heading">
+                <div>
+                  <span class="eyebrow">Google Sheets</span>
+                  <h2 id="sheetTitle">Sincronizacion</h2>
+                </div>
+              </div>
+              <form id="sheetForm" class="settings-form">
+                <label>
+                  URL de Apps Script
+                  <input id="sheetUrlInput" type="url" placeholder="https://script.google.com/macros/s/..." />
+                </label>
+                <div class="form-actions">
+                  <button class="primary-action" type="submit">
+                    <span class="icon" data-icon="save"></span>
+                    Guardar URL
+                  </button>
+                  <button class="ghost-button" id="syncSheetButton" type="button">
+                    <span class="icon" data-icon="upload"></span>
+                    Sincronizar todo
+                  </button>
+                </div>
+                <p class="settings-note" id="sheetStatus">Sin URL configurada. La app guarda primero en este dispositivo.</p>
+              </form>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="guideDialog">
+      <div class="dialog-content">
+        <button class="ghost-button icon-only close-dialog" id="closeGuide" type="button" aria-label="Cerrar guia">
+          <span class="icon" data-icon="x"></span>
+        </button>
+        <div class="guide-art" id="guideArt" aria-hidden="true"></div>
+        <div class="guide-copy">
+          <span class="eyebrow" id="guideType">Ejercicio</span>
+          <h2 id="guideTitle">Guia</h2>
+          <p id="guideDescription"></p>
+          <ul id="guideSteps"></ul>
+          <button class="primary-action" id="videoButton" type="button">
+            <span class="icon" data-icon="external"></span>
+            Abrir video
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
